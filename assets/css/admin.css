@@ -1,0 +1,263 @@
+/**
+ * Admin styles for Alynt Customer Purchase History
+ */
+
+/* Instructions */
+.acph-instructions {
+    background-color: #f7f7f7;
+    border-left: 4px solid #2271b1;
+    padding: 12px 15px;
+    margin: 15px 0;
+    border-radius: 2px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05);
+}
+
+.acph-instructions p {
+    margin: 0;
+    font-size: 14px;
+    color: #333;
+}
+
+/* General layout */
+.acph-container {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.acph-customer-selection {
+    flex: 0 0 300px;
+    margin-right: 30px;
+    margin-bottom: 20px;
+}
+
+.acph-purchase-history {
+    flex: 1 1 700px;
+}
+
+/* Customer search */
+.acph-search-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.acph-customer-search {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.acph-customer-results {
+    position: absolute;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    z-index: 100;
+    display: none;
+}
+
+.acph-customer-item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+}
+
+.acph-customer-item:hover {
+    background-color: #f8f8f8;
+}
+
+.acph-customer-item:last-child {
+    border-bottom: none;
+}
+
+.acph-customer-name {
+    font-weight: bold;
+}
+
+.acph-customer-email {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Selected customer */
+.acph-selected-customer {
+    background: #f8f8f8;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+}
+
+/* Purchase history table */
+.acph-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.acph-purchases-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.acph-purchases-table th {
+    text-align: left;
+    padding: 10px;
+}
+
+.acph-purchases-table td {
+    padding: 10px;
+    vertical-align: top;
+}
+
+.acph-order-details {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.acph-order-details li {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #eee;
+}
+
+.acph-order-details li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.acph-order-number {
+    font-weight: bold;
+}
+
+.acph-order-date {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.acph-loading {
+    text-align: center;
+    padding: 30px;
+}
+
+.acph-loading .spinner {
+    float: none;
+    margin: 0 auto 10px;
+}
+
+.acph-no-purchases {
+    padding: 20px;
+    text-align: center;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Print styles */
+@media print {
+    /* Hide WordPress elements and admin UI */
+    #adminmenumain, 
+    #wpadminbar,
+    .acph-customer-selection,
+    .acph-actions,
+    #wpfooter,
+    .notice,
+    .update-nag,
+    .updated,
+    .error,
+    .is-dismissible,
+    #screen-meta,
+    #screen-meta-links,
+    .wrap > h1,
+    #wpah-widget,
+    .wpah-widget {
+        display: none !important;
+    }
+    
+    /* Reset WordPress admin padding */
+    html.wp-toolbar {
+        padding-top: 0;
+    }
+    
+    #wpcontent, #wpbody-content {
+        margin-left: 0 !important;
+        padding-left: 0 !important;
+    }
+    
+    /* Full width container */
+    .acph-purchase-history,
+    .acph-print-table,
+    .wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    
+    body {
+        background: #fff !important;
+    }
+    
+    /* Show print template */
+    #acph-print-template {
+        display: block !important;
+    }
+    
+    /* Hide regular content */
+    .acph-admin-page > *:not(#acph-print-template) {
+        display: none !important;
+    }
+    
+    .acph-print-header {
+        margin-bottom: 20px;
+        padding: 0 20px;
+    }
+    
+    .acph-print-customer-details {
+        margin: 10px 0 15px;
+        font-size: 1.1em;
+        padding: 10px;
+        background-color: #f9f9f9;
+        border-radius: 4px;
+        border: 1px solid #eee;
+    }
+    
+    .acph-print-date {
+        color: #666;
+    }
+    
+    .acph-print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+    
+    .acph-print-table th,
+    .acph-print-table td {
+        padding: 10px;
+        text-align: left;
+        border: 1px solid #ddd;
+    }
+    
+    .acph-print-table th {
+        background-color: #f8f8f8;
+    }
+    
+    /* Add page margins */
+    @page {
+        margin: 0.5cm;
+    }
+}
+
+/* Print template (hidden in normal view) */
+#acph-print-template {
+    display: none;
+}
